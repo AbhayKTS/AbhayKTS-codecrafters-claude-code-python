@@ -1,7 +1,7 @@
 import argparse
 import os
 import sys
-
+import json
 from openai import OpenAI
 
 API_KEY = os.getenv("OPENROUTER_API_KEY")
@@ -46,12 +46,15 @@ def main():
     # You can use print statements as follows for debugging, they'll be visible when running tests.
     print("Logs from your program will appear here!", file=sys.stderr)
 
-    print(chat.choices[0].message.content)
-    for tc in chat.choices[0].message.tool_calls or []:
-        args = json.loads(tc.function.arguments)
-        if tc.function.name == "Read":
-            with open(args["file_path"]) as f:
-                print(f.read())
+    tool_calls = chat.choices[0].message.tool_calls
+    if not tool_calls:
+        print(chat.choices[0].message.content)
+    else:
+        for tc in tool_calls:
+            args = json.loads(tc.function.arguments)
+            if tc.function.name == "Read":
+                with open(args["file_path"]) as f:
+                    print(f.read())
 
 
 if __name__ == "__main__":
