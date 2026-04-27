@@ -2,12 +2,12 @@ import argparse
 import os
 import json
 from openai import OpenAI
-from app.tools.file_handler import read_file, Write
+from app.tools.file_handler import read_file, Write, bashtool
 
 API_KEY = os.getenv("OPENROUTER_API_KEY")
 BASE_URL = os.getenv("OPENROUTER_BASE_URL", default="https://openrouter.ai/api/v1")
 
-TOOLS = [read_file, Write]
+TOOLS = [read_file, Write, bashtool]
 tools_schema = [t.schema for t in TOOLS]
 tool_map = {t.name: t for t in TOOLS}
 
